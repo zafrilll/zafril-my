@@ -1,0 +1,39 @@
+---
+import { profile } from '../data/portfolio.js';
+---
+
+<!-- Contact Section -->
+<section id="contact">
+  <p class="eyebrow">06 / CONTACT</p>
+
+  <h2>Let's Connect.</h2>
+
+  <p class="section-description">
+    Feel free to reach out for professional opportunities,
+    collaborations or technical discussions.
+  </p>
+
+  <div class="contact-panel glass" data-anim="contact">
+    <div class="actions">
+      <a
+        class="primary-button"
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+
+      <a class="secondary-button" href={`mailto:${profile.email}`}>
+        Email Me
+      </a>
+    </div>
+
+    <p class="contact-detail">
+      <span class="profile__muted">or</span>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <span class="profile__muted">·</span>
+      <span class="profile__muted">{profile.location}</span>
+    </p>
+  </div>
+</section>

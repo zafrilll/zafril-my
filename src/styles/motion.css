@@ -1,0 +1,21 @@
+/* ============================================================
+   MOTION — pre-paint initial state
+
+   Only the hero is hidden by CSS, because it is above the fold and
+   would otherwise flash before GSAP takes over. Everything below the
+   fold is set by JS, so a failed script can never leave content
+   invisible.
+
+   `html.anim` is added by the inline head script only when JavaScript
+   is available and the visitor has not asked for reduced motion.
+   ============================================================ */
+
+html.anim [data-anim="hero"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.anim [data-anim="hero"] {
+    opacity: 1;
+  }
+}

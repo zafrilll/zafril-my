@@ -1,0 +1,60 @@
+---
+import { projects } from '../data/portfolio.js';
+---
+
+<!-- Projects Section -->
+<section id="projects">
+  <p class="eyebrow">02 / SELECTED WORK</p>
+
+  <h2>Projects</h2>
+
+  <p class="section-description">
+    Academic and personal work — a clinical risk model, a re-runnable data
+    pipeline, and two application builds.
+  </p>
+
+  <div class="project-grid">
+    {projects.map((project, index) => (
+      <article class="project-card glass" data-anim="project">
+        <div class="project-top">
+          <span class="project-number">
+            PROJECT_0{index + 1}
+          </span>
+
+          <span class="project-status">
+            {project.status}
+          </span>
+        </div>
+
+        <p class="category">{project.category}</p>
+
+        <h3>{project.name}</h3>
+
+        <p class="project-description">
+          {project.description}
+        </p>
+
+        {project.metric && (
+          <p class="project-metric">{project.metric}</p>
+        )}
+
+        <div class="tags">
+          {project.technologies.map((tech) => (
+            <span>{tech}</span>
+          ))}
+        </div>
+
+        {project.href && (
+          <a
+            class="credential-link"
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View repository <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </article>
+    ))}
+  </div>
+</section>

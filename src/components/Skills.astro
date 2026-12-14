@@ -1,0 +1,28 @@
+---
+import { skillGroups } from '../data/portfolio.js';
+---
+
+<!-- Skills Section -->
+<section id="skills">
+  <p class="eyebrow">03 / TECHNOLOGIES</p>
+
+  <h2>Skills & Tools</h2>
+
+  <p class="section-description">
+    Technologies and tools I have worked with through academic projects,
+    an internship and practical experience.
+  </p>
+
+  <div class="skill-grid">
+    {skillGroups.map((group) => (
+      <article class="skill-card glass" data-anim="skill">
+        <h3>{group.title}</h3>
+        <ul class="skill-list">
+          {group.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
