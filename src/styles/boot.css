@@ -1,0 +1,389 @@
+/* ============================================================
+   PHASE 3 — WELCOME TERMINAL + SHATTER SURFACE
+
+   The layer is hidden unless JS is running (html.js), so a visitor
+   without JavaScript never sees it and never gets trapped.
+   ============================================================ */
+
+html.boot-lock {
+  overflow: hidden;
+}
+
+/* Locking scroll removes the scrollbar; reserve exactly that width on the
+   layout boxes so nothing moves when the terminal is dismissed.
+   --boot-sbw is measured in boot.js (0 on overlay-scrollbar platforms). */
+html.boot-lock body,
+html.boot-lock .site-header {
+  padding-right: var(--boot-sbw, 0px);
+}
+
+.boot {
+  --boot-ok: #7fc49a;
+  --boot-note: #8592a6;
+  --boot-warn: #e0a878;
+  --boot-edge: rgba(255, 255, 255, 0.11);
+  --boot-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  position: fixed;
+  inset: 0;
+  /* The fixed containing block stops at a reserved scrollbar gutter;
+     100vw includes it, so the shatter surface covers the full screen. */
+  width: 100vw;
+  z-index: 1000;
+  display: none;
+  overflow: hidden;
+}
+
+html.js .boot {
+  display: block;
+}
+
+.boot.is-leaving {
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.boot__sheet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* Start-aligned, not centred: a centred panel re-centres every time the boot
+     log grows, and each re-centre is a layout shift. The panel's top edge now
+     stays put and growth extends downward. */
+  place-items: start center;
+  padding: clamp(20px, 9vh, 110px) 24px 24px;
+  overflow-y: auto;
+  background:
+    radial-gradient(120% 90% at 50% 8%, rgba(20, 25, 35, 0.55), transparent 60%),
+    linear-gradient(180deg, rgba(11, 14, 20, 0.965), rgba(7, 10, 16, 0.975));
+}
+
+.boot__panel {
+  width: min(680px, calc(100vw - 48px));
+  border: 1px solid var(--boot-edge);
+  border-radius: 14px;
+  background: rgba(13, 16, 23, 0.94);
+  box-shadow:
+    0 40px 90px -40px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  font-family: var(--boot-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+/* ---------- title bar ---------- */
+
+.boot__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px 9px 14px;
+  border-bottom: 1px solid var(--boot-edge);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.boot__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.boot__skip {
+  flex: none;
+  padding: 4px 9px;
+  border: 1px solid var(--boot-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.boot__skip:hover,
+.boot__skip:focus-visible {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.boot__skip kbd {
+  font: inherit;
+  color: var(--text-tertiary);
+  padding-left: 4px;
+}
+
+/* ---------- body ---------- */
+
+.boot__body {
+  padding: 16px 16px 15px;
+}
+
+.boot__log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 132px;
+  max-height: min(38vh, 280px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.boot__line {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.boot__tag {
+  color: var(--boot-ok);
+  letter-spacing: 0.02em;
+}
+
+.boot__tag--note {
+  color: var(--boot-note);
+}
+
+.boot__msg {
+  color: var(--text-secondary);
+}
+
+.boot__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: boot-blink 1.05s steps(1) infinite;
+}
+
+@keyframes boot-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---------- prompt ---------- */
+
+.boot__hint {
+  margin: 14px 0 8px;
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}
+
+.boot__hint code {
+  display: inline-block;
+  min-width: 8ch;
+  padding: 1px 6px;
+  border: 1px solid var(--boot-edge);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font: inherit;
+  letter-spacing: 0.02em;
+}
+
+.boot__form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--boot-edge);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s ease;
+}
+
+.boot__form:focus-within {
+  border-color: rgba(143, 184, 236, 0.55);
+}
+
+.boot__ps1 {
+  flex: none;
+  color: var(--boot-ok);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.boot__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  caret-color: var(--accent);
+  outline: none;
+}
+
+.boot__input:disabled {
+  opacity: 0.4;
+}
+
+.boot__enter {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--boot-edge);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.boot__enter:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.boot__enter:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.boot__status {
+  margin: 10px 0 0;
+  min-height: 1.4em;
+  font-size: 12px;
+  color: var(--boot-note);
+}
+
+.boot__status[data-state="ok"] {
+  color: var(--boot-ok);
+}
+
+.boot__status[data-state="warn"] {
+  color: var(--boot-warn);
+}
+
+/* ---------- shatter surface ---------- */
+
+.boot__shards {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shard {
+  position: absolute;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+
+.shard > .boot__sheet {
+  pointer-events: none;
+}
+
+.boot__flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- misc ---------- */
+
+.boot.is-shake .boot__panel {
+  animation: boot-shake 0.22s ease-in-out;
+}
+
+@keyframes boot-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+
+/* Focus is moved to the hero heading when the terminal closes so keyboard and
+   screen-reader users land at the top of the page. It is a tabindex="-1"
+   target, not an interactive control, so it must not paint a focus ring. */
+main h1:focus,
+main h1:focus-visible {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 640px) {
+  .boot__sheet {
+    padding: 14px;
+  }
+
+  .boot__panel {
+    width: calc(100vw - 28px);
+    font-size: 12px;
+  }
+
+  .boot__body {
+    padding: 12px 12px 13px;
+  }
+
+  .boot__log {
+    min-height: 116px;
+    max-height: 32vh;
+    font-size: 11.5px;
+  }
+
+  .boot__ps1 {
+    font-size: 11px;
+  }
+
+  .boot__input {
+    font-size: 16px; /* keeps iOS from zooming on focus */
+  }
+
+  .boot__hint,
+  .boot__status {
+    font-size: 11.5px;
+  }
+}
+
+/* ---------- motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__caret {
+    animation: none;
+    opacity: 1;
+  }
+
+  .boot.is-shake .boot__panel {
+    animation: none;
+  }
+
+  .boot.is-leaving {
+    transition-duration: 0.01ms;
+  }
+}

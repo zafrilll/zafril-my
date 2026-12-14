@@ -1,0 +1,69 @@
+---
+// Phase 3 — welcome terminal. Markup and styling only; all behaviour lives in
+// src/scripts/boot.js. Rendered once, after the page content, so the homepage
+// is already laid out underneath when the shatter runs.
+---
+
+<div
+  class="boot"
+  data-boot
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="boot-title"
+  aria-describedby="boot-hint"
+  tabindex="-1"
+>
+  <div class="boot__sheet" data-boot-sheet>
+    <div class="boot__panel">
+      <div class="boot__bar">
+        <span class="boot__title" id="boot-title">zafril@summit: ~ — welcome</span>
+        <button class="boot__skip" type="button" data-boot-skip>
+          skip intro <kbd>esc</kbd>
+        </button>
+      </div>
+
+      <div class="boot__body">
+        <ol class="boot__log" data-boot-log aria-hidden="true"></ol>
+
+        <p class="boot__hint" id="boot-hint">
+          reach the summit — type <code data-boot-word>·······</code> and press enter
+        </p>
+
+        <form class="boot__form" data-boot-form novalidate>
+          <label class="sr-only" for="boot-word">Type the word shown above</label>
+          <span class="boot__ps1" aria-hidden="true">guest@zafril.my:~$</span>
+          <input
+            class="boot__input"
+            id="boot-word"
+            data-boot-input
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            inputmode="text"
+            enterkeyhint="go"
+            maxlength="16"
+            disabled
+          />
+          <button class="boot__enter" type="submit" data-boot-enter disabled>
+            enter
+          </button>
+        </form>
+
+        <p class="boot__status" data-boot-status role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="boot__shards" data-boot-shards aria-hidden="true"></div>
+  <div class="boot__flash" data-boot-flash aria-hidden="true"></div>
+
+  <p class="sr-only" data-boot-live aria-live="assertive"></p>
+</div>
+
+<script>
+  import { initBoot } from '../scripts/boot.js';
+
+  initBoot();
+</script>

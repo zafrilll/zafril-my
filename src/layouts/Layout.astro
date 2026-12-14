@@ -1,23 +1,139 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/boot.css';
+import '../styles/motion.css';
+import Background from '../components/Background.astro';
+import BootTerminal from '../components/BootTerminal.astro';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Zafril Ihsan | Portfolio',
+  description = 'Portfolio of Muhammad Zafril Ihsan — Data Engineer in Penang, Malaysia. Python, SQL, PostgreSQL pipelines and machine learning projects.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zafril.my').href;
+const ogImage = new URL('/images/fuji-background.jpeg', Astro.site ?? 'https://zafril.my').href;
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Muhammad Zafril Ihsan Bin Mohamad Nasir',
+  alternateName: 'Zafril Ihsan',
+  jobTitle: 'Data Engineer',
+  url: canonical,
+  email: 'mailto:ihsan@zafril.my',
+  address: { '@type': 'PostalAddress', addressLocality: 'Penang', addressCountry: 'MY' },
+  sameAs: ['https://github.com/zafrilll'],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universiti Teknologi Malaysia',
+  },
+  knowsAbout: ['Data Engineering', 'PostgreSQL', 'Python', 'Machine Learning', 'Astro'],
+};
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      // Runs before first paint: decides whether the welcome terminal is shown
+      // and locks scroll only when it is. Without JS the class stays "no-js"
+      // and CSS never displays the layer, so nothing can trap the visitor.
+      (function () {
+        var root = document.documentElement;
+        root.classList.remove('no-js');
+        root.classList.add('js');
+
+        // Hide the hero before first paint only when it will actually be
+        // animated. If the motion module never reports in, drop the class so
+        // the content can never stay invisible.
+        var reduce = false;
+        try {
+          reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (err) {
+          /* no matchMedia: fall through as motion-allowed is unsafe, so skip */
+          reduce = true;
+        }
+        if (!reduce) {
+          root.classList.add('anim');
+          setTimeout(function () {
+            if (!window.__animReady) root.classList.remove('anim');
+          }, 5000);
+        }
+
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem('zafril:boot') === 'done';
+        } catch (err) {
+          /* private modes can throw; showing it once is the safe fallback */
+        }
+
+        if (seen) {
+          root.classList.add('boot-skip');
+          return;
+        }
+
+        // Scroll locking happens in boot.js, which measures the scrollbar first
+        // so releasing the lock cannot shift the layout. If the module never
+        // runs, the failsafe below removes the overlay entirely.
+
+        window.__bootFailsafe = setTimeout(function () {
+          var node = document.querySelector('[data-boot]');
+          if (node) node.remove();
+          root.classList.remove('boot-lock');
+          document.querySelectorAll('header, main, footer').forEach(function (el) {
+            el.inert = false;
+          });
+        }, 4000);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0E14" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zafril Ihsan" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Mount Fuji at sunset behind the portfolio of Zafril Ihsan" />
+    <meta property="og:locale" content="en_MY" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/fuji-background.jpeg"
+      fetchpriority="high"
+    />
+  </head>
+
+  <body>
+    <Background />
+    <slot />
+    <BootTerminal />
+
+    <script>
+      import { initMotion } from '../scripts/scroll.js';
+
+      initMotion();
+    </script>
+  </body>
+</html>

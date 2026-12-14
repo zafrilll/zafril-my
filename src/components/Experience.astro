@@ -1,0 +1,40 @@
+---
+import { experience } from '../data/portfolio.js';
+---
+
+<!-- Experience Section -->
+<section id="experience">
+  <p class="eyebrow">04 / EXPERIENCE</p>
+
+  <h2>Experience</h2>
+
+  <p class="section-description">
+    Support and operations work, where being reliable mattered more than
+    being interesting.
+  </p>
+
+  <ol class="timeline">
+    <span class="timeline__rail" data-anim="timeline-rail" aria-hidden="true"></span>
+
+    {experience.map((job) => (
+      <li class="timeline__item" data-anim="timeline-item">
+        <span class="timeline__dot" aria-hidden="true"></span>
+
+        <div class="timeline__body glass">
+          <div class="timeline__head">
+            <h3>{job.role}</h3>
+            <span class="timeline__period">{job.period}</span>
+          </div>
+
+          <p class="timeline__org">{job.org}</p>
+
+          <ul class="timeline__points">
+            {job.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

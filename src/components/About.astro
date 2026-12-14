@@ -1,0 +1,67 @@
+---
+import { profile, education } from '../data/portfolio.js';
+---
+
+<!-- About Section -->
+<section id="about">
+  <p class="eyebrow">01 / ABOUT</p>
+
+  <div class="about">
+    <div class="about__text" data-anim="about-text">
+      <h2>About Me</h2>
+
+      <p class="section-description">
+        I am pursuing a Bachelor's Degree in Computer Science
+        (Bioinformatics) at Universiti Teknologi Malaysia (UTM).
+        My interests include data engineering, data analytics,
+        machine learning and building software applications.
+      </p>
+
+      <p class="section-description">
+        I enjoy learning through hands-on projects, experimenting
+        with different technologies and solving practical technical
+        problems.
+      </p>
+
+      <p class="section-description">
+        I like the part of the work where a result has to be trusted:
+        pipelines that can safely run twice, checks that fail loudly,
+        and models whose output someone will actually act on.
+      </p>
+    </div>
+
+    <aside class="about__card glass" data-anim="about-card" aria-label="Profile summary">
+      <dl class="profile">
+        <div class="profile__row">
+          <dt>Role</dt>
+          <dd>{profile.role}</dd>
+        </div>
+        <div class="profile__row">
+          <dt>Based in</dt>
+          <dd>{profile.location}</dd>
+        </div>
+        <div class="profile__row">
+          <dt>Currently</dt>
+          <dd>
+            {education.degree}<br />
+            <span class="profile__muted">{education.institution} · {education.period}</span>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="profile__links">
+        <a
+          class="secondary-button"
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+        <a class="secondary-button" href="/documents/resume.pdf" download>
+          Resume ↓
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
