@@ -53,6 +53,7 @@ a {
   z-index: 0;
   pointer-events: none;
   background-color: var(--bg-base);
+  overflow: hidden;
 }
 
 .bg__image {
@@ -71,6 +72,55 @@ a {
 @media (min-aspect-ratio: 1/1) {
   .bg__image {
     background-position: 50% 63%;
+  }
+}
+
+/* Wide landscape: the 600x800 source would be upscaled 2.4-3.2x by
+   `cover`, so it is instead drawn at 1.5-1.8x, anchored on the summit,
+   and softly masked into a blurred ambient wash of the same photo.
+   Portrait/mobile keeps the original full-bleed cover rendering. */
+@media (min-aspect-ratio: 1/1) and (min-width: 1000px) {
+  .bg__image {
+    background-image: none;
+  }
+
+  .bg__image::before {
+    content: "";
+    position: absolute;
+    inset: -60px;
+    background-image: url("/images/fuji-background.jpeg");
+    background-repeat: no-repeat;
+    background-position: 50% 63%;
+    background-size: cover;
+    filter: blur(44px) brightness(0.95) saturate(1.05);
+  }
+
+  .bg__image::after {
+    content: "";
+    position: absolute;
+    /* 0.75 aspect matches the source exactly (no distortion). */
+    width: 101.25vh;
+    height: 135vh;
+    left: 51.6%;
+    top: -29.94vh; /* places the apex at ~43.5% of viewport height */
+    background-image: url("/images/fuji-background.jpeg");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    transform: translateX(-51.6%);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
   }
 }
 
